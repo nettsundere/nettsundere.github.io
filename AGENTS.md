@@ -181,7 +181,7 @@ Two stylesheets carry the design: `css/app.css@v=1.css` for every page, and `css
 **The signs of the site.**
 
 - **The red square.** The full stop of every big heading shows as a red square on the baseline. CSS draws it; the character stays in the text, for copying and for screen readers. On Chinese pages the character is 。, and the square sits low at the left of a full-width cell, where 。 sits. The same square marks the current page in the navigation.
-- **The red wave.** The line under each page's heading (`hr.rule-red`) is a sine wave. `images/sine-wave.svg` draws y = sin(x) over 64 periods with a 2-px stroke in the brand red, and the CSS draws it as a background image (not a mask, which browsers block on pages opened as files). The CSS sets the wavelength (about 32 px on a phone, 42 px at 1440 px) so that whole periods fill the line. So both ends fall on the midline, where a round cap closes each one. The wave does not move. Print shows a plain black line.
+- **The red wave.** The line under each page's heading (`hr.rule-red`) is a sine wave. `images/sine-wave.svg` draws y = sin(x) over 64 periods with a 2-px stroke in the brand red, and the CSS draws it as a background image (not a mask, which browsers block on pages opened as files). The CSS sets the wavelength (about 64 px on a phone, 84 px at 1440 px) so that whole periods fill the line. Firefox cannot divide lengths in `calc()`, so there `images/sine-wave-period.svg`, one period, repeats with `background-repeat: round`. So both ends fall on the midline, where a round cap closes each one. The wave does not move. Print shows a plain black line.
 - The VK mark stands over the role at the top left. A vertical label runs down the hero's first column. The portrait is grey on a red block, and turns to colour on hover.
 
 **Links and focus.**
@@ -221,6 +221,7 @@ Two stylesheets carry the design: `css/app.css@v=1.css` for every page, and `css
 
 - **Phone width.** Every page fits a 320-px wide screen without horizontal scrolling.
 - **Accessibility.** Images have `alt` text, the document language is right, headings are in order, and nothing is shown by colour alone.
+- **The Sea of Love post** (`blog/16-12-2026-sea-of-love.html` in each language) has its own stylesheet, `css/sea-of-love.css`, and ignores the blog design. Its download is `fonts/sea-of-love/sea-of-love.zip` with `OFL.txt` beside it, and the size that the page quotes is the size of that file. The fonts in the archive and the web fonts come from the same build.
 - **The fonts post** (`blog/10-10-2026-a-couple-of-fonts.html` in each language) has its own stylesheet and ignores the blog design. Its specimens show the fonts' own letters and stay in their original language in every version.
 - **The owner's name.** Vladimir Kiselev in English, Владимир Киселёв in Russian (always with ё, in every form: Киселёва, Киселёву), and 弗拉基米尔·基谢廖夫 in Chinese. A test checks the ё.
 - **Writing about the owner.** Do not refer to the owner with gendered pronouns.

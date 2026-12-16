@@ -6,10 +6,10 @@
    same layers. */
 @layer reset, tokens, base, grid, type, components, utilities, motion, print;
 
-@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Regular.woff2?v=40") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Bold.woff2?v=40") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Italic.woff2?v=40") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-BoldItalic.woff2?v=40") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Regular.woff2?v=46") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Bold.woff2?v=46") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Italic.woff2?v=46") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-BoldItalic.woff2?v=46") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 
 /* A link to another page of the site cross-fades in browsers that can,
    unless the person asked the system for reduced motion. */
@@ -344,12 +344,15 @@
      where a 1-px round cap closes each one. The line runs from the left
      edge of the window to the right one: its grid area is centred, so a
      margin of half the area less half the window reaches both edges.
-     Without typed arithmetic in calc(), the strip keeps its own 40-px
-     wavelength and simply runs to the edge. */
+     The number of periods is a length divided by a length, and Firefox
+     cannot divide them in calc(). An invalid background-size would let the
+     round caps grow into a red circle, so the rule starts from what every
+     browser can do: one period, repeated with 'round', which fits a whole
+     number of periods into the line. Browsers that divide lengths draw the
+     one long strip, which has no joins. */
   .rule-red {
     --wave-base: clamp(4rem, 3.6rem + 1.8vw, 5.5rem);           /* about 64 px on a phone, 84 px at 1440 px */
     --wave-span: calc(100vw - 2px);                             /* the window's width inside the caps */
-    --wave-length: calc(var(--wave-span) / round(var(--wave-span) / var(--wave-base)));
     grid-column: 1 / -1;
     height: 14px;            /* a 5-px amplitude each way, the stroke, and room for its edges */
     margin-block: 0;
@@ -357,12 +360,20 @@
     padding-inline: 1px;     /* room for the round caps */
     border: 0;
     background-color: transparent;
-    background-image: url("../images/sine-wave.svg?v=3"), radial-gradient(circle closest-side, var(--red) 60%, transparent), radial-gradient(circle closest-side, var(--red) 60%, transparent);
-    background-size: calc(var(--wave-length) * 64) 100%, 2px 2px, 2px 2px;
-    background-repeat: no-repeat;
+    background-image: url("../images/sine-wave-period.svg?v=1"), radial-gradient(circle closest-side, var(--red) 60%, transparent), radial-gradient(circle closest-side, var(--red) 60%, transparent);
+    background-size: var(--wave-base) 100%, 2px 2px, 2px 2px;
+    background-repeat: round no-repeat, no-repeat, no-repeat;
     background-position: 0 0, 0 50%, 100% 50%;
     background-origin: content-box, border-box, border-box;
     background-clip: content-box, border-box, border-box;
+  }
+  @supports (width: calc(1px * (2px / 1px))) {
+    .rule-red {
+      --wave-length: calc(var(--wave-span) / round(var(--wave-span) / var(--wave-base)));
+      background-image: url("../images/sine-wave.svg?v=3"), radial-gradient(circle closest-side, var(--red) 60%, transparent), radial-gradient(circle closest-side, var(--red) 60%, transparent);
+      background-size: calc(var(--wave-length) * 64) 100%, 2px 2px, 2px 2px;
+      background-repeat: no-repeat;
+    }
   }
 
   /* ---- hero: the vertical label, the display heading, the portrait ---- */

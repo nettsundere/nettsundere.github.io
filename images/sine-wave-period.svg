@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 14" width="40" height="14" preserveAspectRatio="none">
+  <!-- One period of sine-wave.svg. css/app.css repeats it where the browser cannot divide lengths.
+       The line runs on past both sides, so that two periods join without a gap. -->
+  <path d="M-10 12C-6.381 12 -3.261 9.561 0 7C3.261 4.439 6.381 2 10 2C13.619 2 16.739 4.439 20 7C23.261 9.561 26.381 12 30 12C33.619 12 36.739 9.561 40 7C43.261 4.439 46.381 2 50 2" fill="none" stroke="#e3000f" stroke-width="2"/>
+</svg>

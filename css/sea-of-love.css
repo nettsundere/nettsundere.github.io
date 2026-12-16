@@ -1,0 +1,377 @@
+/* The page of the font Sea of Love. It has a design of its own and takes
+   nothing from app.css or blog.css.
+
+   The page is a dive: the sky and the surface first, then a section for each
+   depth, darker every time, with a sine wave between two depths. Red means
+   love, and there is little of it: the heart on the water, and the seal. */
+
+/* The same files and cache keys as app.css. */
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Regular.woff2?v=46") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Bold.woff2?v=46") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-Italic.woff2?v=46") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sea of Love"; src: url("../fonts/sea-of-love/SeaofLove-BoldItalic.woff2?v=46") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+/* Each file holds the whole font, so that one font shapes and kerns every
+   word, also what a reader types into the specimens. */
+
+:root {
+  color-scheme: light;
+  --sky: #f5fafb;
+  --far: #bfe0e4;
+  --mid: #7fc3cc;
+  --d1: #e2f2f3;      /* the surface */
+  --d2: #b9dfe3;
+  --d3: #0b5f78;
+  --d4: #083f58;
+  --d5: #05253a;      /* the bottom */
+  --ink: #06283b;
+  --muted: #3c5a69;
+  --foam: #f3fbfc;
+  --haze: #b5d6de;    /* secondary text in deep water */
+  --love: #e3000f;
+
+  --font: "Sea of Love", sans-serif;
+  --pad: clamp(1rem, 4vw, 3rem);
+  --wide: 72rem;
+  --measure: 42rem;
+  --leading: 1.6;
+}
+:root:lang(zh) { --leading: 1.8; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--d5); }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: var(--leading);
+  font-synthesis: none;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: max(1px, 0.06em); }
+a:hover { text-decoration-thickness: max(2px, 0.1em); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+/* After an in-place page change the heading takes the focus, so that the
+   next Tab starts there. It cannot be activated, so it shows no ring. */
+h1[tabindex="-1"]:focus { outline: none; }
+code { white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-ligatures: none; font-variant-numeric: slashed-zero; }
+:lang(zh) { line-break: strict; hanging-punctuation: none; }
+
+/* ---- the strip at the top ---- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding: 1rem var(--pad);
+  font-size: 0.9375rem;
+}
+.top .mark { font-weight: 700; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-inline-end: auto; }
+.top nav a { text-decoration: none; color: var(--muted); padding-block: 0.25rem; }
+.top nav a:hover, .top nav .is-active { color: var(--ink); text-decoration: underline; }
+.top .lang a { text-decoration: none; padding-block: 0.25rem; }
+.top .lang a:hover { text-decoration: underline; }
+.top .lang .is-active { font-weight: 700; }
+.top .lang .sep { color: var(--muted); margin-inline: 0.35em; }
+
+/* ---- the sky and the surface ---- */
+.hero {
+  text-align: center;
+  padding-top: clamp(3rem, 9vw, 7rem);
+}
+.hero > p, .hero > h1 { padding-inline: var(--pad); }
+.date { color: var(--muted); font-size: 1rem; }
+.hero .post-title {
+  margin-top: 0.15em;
+  font-size: clamp(2.5rem, 12.5vw, 10rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.post-title span { display: block; font-size: 0.62em; line-height: 1.05; color: var(--d3); white-space: nowrap; }
+.lede {
+  max-width: 34em;
+  margin: 1.25em auto 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  line-height: 1.4;
+}
+:lang(zh) .lede { line-height: 1.65; }
+.get { margin-top: 1.75rem; }
+.button {
+  display: inline-block;
+  padding: 0.7em 1.5em;
+  border-radius: 2em;
+  background: var(--ink);
+  color: var(--foam);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: var(--d3); }
+.button:focus-visible { outline-color: var(--ink); border-radius: 2em; }
+.meta { margin-top: 0.9rem; color: var(--muted); font-size: 0.9375rem; }
+
+/* the font editor, as an app is listed: its icon, its name, what it is */
+.tool { margin-top: clamp(2rem, 4vw, 3rem); }
+.tool a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: start;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.tool img {
+  width: clamp(5rem, 8vw, 6.5rem);
+  height: auto;
+  rotate: -7deg;
+  filter: drop-shadow(0 0.5rem 0.6rem rgb(6 40 59 / 0.28));
+}
+.tool b { display: block; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); letter-spacing: -0.01em; }
+.tool b::after { content: " \2192"; content: " \2192" / ""; color: var(--love); }
+.tool .what { color: var(--muted); }
+.tool a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+:lang(zh) .tool b { letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tool img { transition: rotate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .tool a:hover img { rotate: 4deg; translate: 0 -0.3rem; }
+}
+
+.sea {
+  position: relative;
+  height: 12.5rem;
+  margin-top: clamp(1rem, 4vw, 3rem);
+  overflow-x: clip;   /* the waves are wider than the window; the heart may rise above them */
+}
+.sea .swell { position: absolute; inset-inline-start: -8%; width: 116%; height: 100%; top: 0; }
+.far path { fill: var(--far); }
+.mid path { fill: var(--mid); }
+.near path { fill: var(--d1); }
+.buoy {
+  position: absolute;
+  top: 0.35rem;
+  inset-inline-start: 50%;
+  width: clamp(4.25rem, 8vw, 6rem);
+  margin-inline-start: clamp(-3rem, -4vw, -2.125rem);
+  rotate: -9deg;
+}
+.buoy path, .seal path { fill: var(--love); }
+
+/* ---- the depths ---- */
+.depth { padding: clamp(2.5rem, 6vw, 5rem) var(--pad) clamp(3rem, 8vw, 7rem); }
+.depth > * { max-width: var(--wide); margin-inline: auto; }
+.d1 { background: var(--d1); }
+.d2 { background: var(--d2); }
+.d3 { background: var(--d3); color: var(--foam); }
+.d4 { background: var(--d4); color: var(--foam); }
+.d5 { background: var(--d5); color: var(--foam); }
+
+/* The water's edge between two depths. It overlaps both by a pixel, so no
+   line of another colour shows between them. */
+.edge { width: 100%; height: 3.5rem; margin-block: -1px; position: relative; }
+.to-d2 { background: var(--d1); } .to-d2 path { fill: var(--d2); }
+.to-d3 { background: var(--d2); } .to-d3 path { fill: var(--d3); }
+.to-d4 { background: var(--d3); } .to-d4 path { fill: var(--d4); }
+.to-d5 { background: var(--d4); } .to-d5 path { fill: var(--d5); }
+
+h2 {
+  font-size: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+h2 + * { margin-top: 1.25rem; }
+.text > *, .pair > div { max-width: var(--measure); }
+.text > h2 { max-width: none; }
+.text { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--measure)); }
+.text p + p, .pair p + p, .text p + ul, .text blockquote + p { margin-top: 1em; }
+.text p + blockquote { margin-top: 1.25rem; }
+.text h2:not(:first-child) { margin-top: 1.6em; }
+.text :is(ul, ol) { padding-inline-start: 1.3em; display: grid; gap: 0.9em; }
+.text li { padding-inline-start: 0.25em; }
+.text li::marker { color: var(--haze); font-weight: 700; }
+
+/* numbers */
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.stats b {
+  display: block;
+  font-size: clamp(2rem, 1rem + 4vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.stats span { display: block; margin-top: 0.35rem; color: var(--muted); line-height: 1.4; }
+
+/* the four styles, each line a place to type */
+.styles { margin-top: clamp(4rem, 9vw, 7rem); }
+.hint { margin-top: 0.75rem; color: var(--muted); }
+.line { margin-top: 1.5rem; }
+.lbl { display: block; color: var(--muted); font-size: 0.9375rem; }
+.type {
+  display: block;
+  font-size: clamp(1.75rem, 0.8rem + 4.6vw, 4.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  border-radius: 4px;
+}
+.i .type, .bi .type { font-style: italic; }
+.b .type, .bi .type { font-weight: 700; }
+
+.pair {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+}
+.pair h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem); }
+
+/* the prompt, as a letter with a seal */
+.letter {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding-inline-end: clamp(3.5rem, 9vw, 6rem);
+  border-radius: 1.25rem;
+  background: var(--foam);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  line-height: 1.4;
+}
+:lang(zh) .letter { line-height: 1.65; }
+.letter a { overflow-wrap: anywhere; }
+.seal { position: absolute; inset-block-start: clamp(1.25rem, 3vw, 2rem); inset-inline-end: clamp(1.1rem, 3vw, 2rem); width: clamp(1.75rem, 4vw, 2.75rem); rotate: 8deg; }
+
+/* a tile for each script */
+.scripts {
+  list-style: none;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.tile { padding: 1.25rem 1.25rem 1.5rem; border-radius: 1.25rem; background: #0a526a; }
+.tile.two { grid-column: span 2; }
+.tile.wide { grid-column: 1 / -1; }
+.tile h3 { font-size: 1rem; font-weight: 400; color: var(--haze); line-height: 1.4; }
+.tile dl { margin-top: 0.75rem; display: grid; gap: 0.75rem 1.5rem; }
+.tile.two dl { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.tile.wide dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 1.5rem; }
+.tile dt { font-size: 0.9375rem; color: var(--haze); line-height: 1.4; }
+.tile .phrase { margin-top: 0.75rem; }
+.tile dd, .phrase { font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.125rem); line-height: 1.45; }
+.tile dd[dir="rtl"] { text-align: left; }   /* under its label */
+.after { margin-top: 2rem; }
+
+/* the white between A and V */
+.rows-fig { margin-block: clamp(2.5rem, 6vw, 4rem); max-width: 52rem; }
+.rows-fig svg { width: 100%; height: auto; }
+.rows-fig .ltr { fill: var(--foam); }
+.rows-fig .rows { fill: none; stroke: #ff8d93; stroke-width: 8; stroke-linecap: round; }
+.rows-fig figcaption { margin-top: 1rem; color: var(--haze); font-size: 1rem; }
+
+.text .end { margin-top: 2.5em; font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+:lang(zh) .text .end { letter-spacing: 0; line-height: 1.5; }
+
+/* what readability is: letters that are easy to confuse, and the blur */
+.readability { margin-top: clamp(4rem, 10vw, 8rem); }
+.pairs {
+  list-style: none;
+  margin-block: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.pairs li {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.45em;
+  padding-block: 0.35em;
+  border-radius: 1.25rem;
+  background: #0b4c69;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  line-height: 1.35;
+}
+.pairs span + span { color: #ffb3b7; }
+.blur { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
+.blur .lbl { color: var(--haze); }
+.word { display: block; font-size: clamp(2.5rem, 1rem + 6vw, 6rem); line-height: 1.25; white-space: nowrap; }
+/* the pen is 0.078 em wide, and the blur is half of it */
+.soft { filter: blur(0.039em); }
+
+/* ---- the way out ---- */
+.post-nav { margin-top: clamp(3rem, 7vw, 5rem); }
+.post-nav a { display: inline-grid; gap: 0.25rem; text-decoration: none; }
+.post-nav .nav-label { color: var(--haze); font-size: 0.9375rem; }
+.post-nav .nav-title { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem max(var(--pad), (100% - var(--wide)) / 2) 2rem;
+  background: var(--d5);
+  color: var(--haze);
+  font-size: 0.9375rem;
+}
+.foot .back-link { color: var(--foam); font-weight: 700; }
+
+/* Chinese has no tracking and no italics. The italic specimens stay italic:
+   they show what the font draws. */
+:lang(zh) :is(h1, h2, .type, .stats b) { letter-spacing: 0; }
+:lang(zh) h2 { line-height: 1.3; }
+
+@media (max-width: 56em) {
+  .stats, .scripts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair, .blur { grid-template-columns: minmax(0, 1fr); }
+  .pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile.wide dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 30em) {
+  .tile, .tile.two { grid-column: 1 / -1; }
+  .tile.wide dl { grid-template-columns: minmax(0, 1fr); }
+  .sea { height: 10.5rem; }
+  .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .text :is(ul, ol) { padding-inline-start: 1.1em; }
+  :lang(ru) :is(p, li) { hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+}
+
+/* The reader's scrolling moves the water and rocks the heart. Nothing moves
+   on its own. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .swell, .buoy { animation: drift linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+    .far { --drift: 3%; }
+    .mid { --drift: -4%; }
+    .near { --drift: 5%; }
+    .buoy { animation-name: rock; }
+  }
+}
+@keyframes drift { to { translate: var(--drift) 0; } }
+@keyframes rock {
+  25% { rotate: 7deg; translate: 0.5rem 0.4rem; }
+  50% { rotate: -5deg; translate: 1rem 0; }
+  75% { rotate: 9deg; translate: 1.6rem 0.5rem; }
+  to { rotate: -3deg; translate: 2rem 0.2rem; }
+}
+
+@media print {
+  .top nav, .top .lang, .sea, .edge, .get, .post-nav { display: none; }
+  .depth, .tile, .letter, .foot, html, body { background: none; color: #000; }
+  .tile h3, .tile dt, .foot, .foot .back-link, figcaption { color: #000 !important; }
+  .rows-fig .ltr { fill: #000; }
+  .depth { padding-block: 1rem; }
+}
